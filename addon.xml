@@ -1,7 +1,7 @@
-<addon id="plugin.video.svtplay" name="SVT Play" provider-name="nilzen" version="5.1.22">
+<addon id="plugin.video.svtplay" name="SVT Play" provider-name="nilzen" version="5.1.23">
   <requires>
     <import addon="script.module.requests" version="2.22.0" />
-    <import addon="xbmc.python" version="2.25.0" />
+    <import addon="xbmc.python" version="3.0.1" />
   </requires>
   <extension library="default.py" point="xbmc.python.pluginsource">
     <provides>video</provides>
@@ -19,7 +19,7 @@
     <source>https://github.com/nilzen/xbmc-svtplay</source>
     <forum>https://forum.kodi.tv/showthread.php?tid=67110</forum>
     <news>
-- Fix playback failure when a stream resolve URL is unavailable; fall back to the direct stream URL.
+- Fix playback failure on unavailable resolve URL; target Kodi 21 (Python 3).
     </news>
     <assets>
       <icon>icon.png</icon>

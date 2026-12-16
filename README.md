@@ -5,11 +5,11 @@ With this addon you can stream content from SVT Play (svtplay.se).
 
 The plugin fetches the video URL from the SVT Play website and feeds it to the Kodi video player.
 
-It requires Kodi (XBMC) 17.0 (Krypton) or 19 (Matrix) to function.
+Requires Kodi 21 (Omega) with Python 3.
 
 ## Development
 
-All code is meant to be Python 2 and Python 3 compatible.
+All code targets Kodi 21 (Omega) with Python 3. Legacy `from __future__` imports remain in the source, but Python 2 is no longer supported.
 
 ### Running tests
 The module responsible for parsing the SVT Play website has a couple of tests that can be run to verify its functionality.
