@@ -131,19 +131,21 @@ def __get_video_url(json_obj):
   video_url = None
   for video in json_obj["videoReferences"]:
     if video["format"] == "hls":
-      if "resolve" in video:
-         video_url = __get_resolved_url(video["resolve"])
+      if video.get("resolve"):
+        video_url = __get_resolved_url(video["resolve"])
       if video_url is None:
-          video_url = video["url"]
+        video_url = video["url"]
   return video_url
 
 def __get_resolved_url(resolve_url):
   location = None
+  if not resolve_url:
+    return location
   try:
     response = requests.get(resolve_url, timeout=2)
     location = response.json()["location"]
   except Exception:
-    logging.error("Exception when querying " + resolve_url)
+    logging.error("Exception when querying {}".format(repr(resolve_url)))
   return location
 
 def __get_subtitle_url(json_obj):
